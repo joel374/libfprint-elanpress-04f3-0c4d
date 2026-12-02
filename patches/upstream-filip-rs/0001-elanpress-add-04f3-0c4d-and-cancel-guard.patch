@@ -1,0 +1,49 @@
+From: Joel Legifani M <joellegifanimanisali@gmail.com>
+Subject: [PATCH] elanpress: add 04f3:0c4d and cancel guard in capture_run_state
+
+Add ELAN USB ID 04f3:0c4d (Lenovo IdeaPad 5 14ITL05, 150x52 press sensor,
+fw 0x0187) to elanpress_id_table and remove it from elan_id_table.
+Also check g_cancellable_is_cancelled() at the top of capture_run_state()
+so action cancellation completes immediately upon delayed-SSM timer wakeup
+without issuing an extra USB transfer.
+
+---
+diff -ruN a/libfprint/drivers/elan.h b/libfprint/drivers/elan.h
+--- a/libfprint/drivers/elan.h	2026-12-02 22:41:28.202360404 +0700
++++ b/libfprint/drivers/elan.h	2026-12-02 22:41:28.202574741 +0700
+@@ -222,7 +222,6 @@
+   {.vid = ELAN_VEND_ID,  .pid = 0x0c3d, .driver_data = ELAN_ALL_DEV},
+   {.vid = ELAN_VEND_ID,  .pid = 0x0c42, .driver_data = ELAN_0C42},
+   {.vid = ELAN_VEND_ID,  .pid = 0x0c4b, .driver_data = ELAN_ALL_DEV},
+-  {.vid = ELAN_VEND_ID,  .pid = 0x0c4d, .driver_data = ELAN_ALL_DEV},
+   {.vid = ELAN_VEND_ID,  .pid = 0x0c58, .driver_data = ELAN_ALL_DEV},
+   {.vid = 0,  .pid = 0,  .driver_data = 0},
+ }; /* Sensors moved to the elanpress driver: 0x0c6e, 0x0c4f, 0x0c63 */
+diff -ruN a/libfprint/drivers/elanpress.c b/libfprint/drivers/elanpress.c
+--- a/libfprint/drivers/elanpress.c	2026-12-02 22:41:28.344341498 +0700
++++ b/libfprint/drivers/elanpress.c	2026-12-02 20:28:11.009484982 +0700
+@@ -322,6 +322,14 @@
+   ElanpressTouchStats stats = { 0, 0 };
+   gboolean has_touch;
+ 
++  if (g_cancellable_is_cancelled (fpi_device_get_cancellable (dev)))
++    {
++      fpi_ssm_mark_failed (ssm, g_error_new_literal (G_IO_ERROR,
++                                                     G_IO_ERROR_CANCELLED,
++                                                     "Operation was cancelled"));
++      return;
++    }
++
+   switch (fpi_ssm_get_cur_state (ssm))
+     {
+     case CAPTURE_LED_ON:
+diff -ruN a/libfprint/drivers/elanpress.h b/libfprint/drivers/elanpress.h
+--- a/libfprint/drivers/elanpress.h	2026-12-02 22:41:28.271410145 +0700
++++ b/libfprint/drivers/elanpress.h	2026-12-02 20:28:05.293850520 +0700
+@@ -120,5 +120,6 @@
+   {.vid = ELANPRESS_VEND_ID, .pid = 0x0c6e, }, /* 04f3:0c6e Rog Flow x13 etc. */
+   {.vid = ELANPRESS_VEND_ID, .pid = 0x0c4f, }, /* 04f3:0c4f Acer Aspire A515-45 */
+   {.vid = ELANPRESS_VEND_ID, .pid = 0x0c63, }, /* 04f3:0c63 */
++  {.vid = ELANPRESS_VEND_ID, .pid = 0x0c4d, }, /* 04f3:0c4d */
+   {.vid = 0, .pid = 0, },
+ };

@@ -1,0 +1,7 @@
+work/
+dist/*.deb
+dist/*.ddeb
+dist/*.changes
+dist/*.buildinfo
+dist/*.dsc
+dist/*.tar.*
