@@ -3,7 +3,7 @@
 Native **`FP_SCAN_TYPE_PRESS`** support for the **Elan Microelectronics `04f3:0c4d`** (`150x52` capacitive press sensor, firmware `0x0187`, found on Lenovo IdeaPad 5 14ITL05 and similar laptops) on **Ubuntu 24.04 (Noble)** / **Linux Mint 22 (Wilma/Zena)** (`libfprint 1:1.94.7+tod1`).
 
 > **Credits & License**
-> The `elanpress` driver (`elanpress.[ch]`, `elanpress-match.[ch]`, `elanpress-sift.[ch]`) was authored by **Filip Spanne** in [`filip-rs/libfprint`](https://github.com/filip-rs/libfprint/tree/elanpress) (upstream libfprint MR `!654`), licensed under **LGPL-2.1+** (see [`COPYING`](./COPYING)).
+> The `elanpress` driver (`elanpress.[ch]`, `elanpress-match.[ch]`, `elanpress-sift.[ch]`) was authored by **Filip Spanne** in [`filip-rs/libfprint`](https://github.com/filip-rs/libfprint/tree/elanpress) (upstream libfprint MR `!654`; `04f3:0c4d` PR: [#16](https://github.com/filip-rs/libfprint/pull/16)), licensed under **LGPL-2.1+** (see [`COPYING`](./COPYING)).
 > This repository provides:
 > 1. Support for USB ID **`04f3:0c4d`** (moved from `elan` to `elanpress`).
 > 2. An early `g_cancellable_is_cancelled()` guard in `capture_run_state()` so delayed SSM poll timers abort cleanly on cancellation.
@@ -22,7 +22,7 @@ Native **`FP_SCAN_TYPE_PRESS`** support for the **Elan Microelectronics `04f3:0c
 ## Quick Start (Ubuntu 24.04 / Linux Mint 22)
 
 ### Option A: Install Prebuilt `.deb` Packages (from GitHub Releases)
-Download `libfprint-2-2_*_amd64.deb` and `libfprint-2-tod1_*_amd64.deb` into `dist/`, then run:
+Download `libfprint-2-2_*_amd64.deb` and `libfprint-2-tod1_*_amd64.deb` from [Releases](https://github.com/joel374/libfprint-elanpress-04f3-0c4d/releases/latest) into `dist/`, then run:
 
 ```bash
 ./scripts/install_hold.sh
