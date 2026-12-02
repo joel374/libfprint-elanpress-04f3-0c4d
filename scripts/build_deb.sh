@@ -76,7 +76,7 @@ if ! dpkg-checkbuilddeps -B 2>/dev/null; then
   sudo apt-get update
   sudo apt-get install -y \
     debhelper dpkg-dev fakeroot \
-    gobject-introspection gir1.2-gobject-2.0-dev gir1.2-gio-2.0-dev \
+    gobject-introspection gir1.2-gobject-2.0-dev gir1.2-gio-2.0-dev gtk-doc-tools \
     libcairo2-dev libgirepository1.0-dev libglib2.0-dev libgudev-1.0-dev \
     libgusb-dev libnss3-dev libpixman-1-dev meson python3-cairo python3-gi \
     systemd-dev umockdev
